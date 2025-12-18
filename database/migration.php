@@ -9,7 +9,7 @@ $connection = mysqli_connect("localhost","root","","todoapp");
         }
 
 
-    $sql = "CREATE TABLE tasks (
+    $sql = "CREATE TABLE IF NOT EXISTS tasks (
     `id` INT PRIMARY KEY AUTO_INCREMENT,
     `title` VARCHAR(200) NOT NULL
     ) ";
@@ -19,6 +19,9 @@ $connection = mysqli_connect("localhost","root","","todoapp");
 
     mysqli_close($connection);
 
-    echo "<pre>";
-    var_dump($connection);
+    // echo "<pre>";
+    // var_dump($connection);
+
+
+
 

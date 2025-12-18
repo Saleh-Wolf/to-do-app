@@ -77,9 +77,11 @@ $result = mysqli_query($connection, $sql);
 
                             <tr>
                                 <td><?php echo $row['id']; ?></td>
-                                <td><?php echo $row['title']; ?></td>
+                                <!-- <td><?php // echo $row['title']; ?></td> -->
+                                 <td class="<?php echo $row['is_completed'] ? 'text-decoration-line-through text-muted' : ''; ?>"><?php echo $row['title']; ?></td>
                 
                                 <td>
+                                    <a href="handelers/completed-task.php?id=<?php echo $row['id']; ?>" class="btn btn-success me-1"><i class="fa-solid fa-check"></i></a>
                                     <a href="handelers/delete-task.php?id=<?php echo $row['id'] ?>" class="btn btn-danger"><i class="fa-solid fa-trash-can"></i> </a>
 
                                 </td>
